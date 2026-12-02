@@ -14,7 +14,7 @@
     "@iconify-json/lucide": "^1.2.161",
     "@iconify-json/simple-icons": "^1.2.104",
     "@nuxt/ui": "^4.13.1",
-    "nuxt": "^4.7.0",
+    "nuxt": "^4.7.1",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
