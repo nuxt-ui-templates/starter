@@ -80,7 +80,6 @@ const snippets = computed(() => ({
         #[file.slot]
       >
         <div
-          :aria-label="file.label"
           class="py-4 lg:py-6 overflow-x-auto font-mono text-[11.5px]/[22px] lg:text-[15px]/7 text-default"
         >
           <div
