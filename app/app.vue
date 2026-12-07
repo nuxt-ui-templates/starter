@@ -25,23 +25,23 @@ useSeoMeta({
 
 const links = [{
   label: 'Docs',
-  to: 'https://ui.nuxt.com/docs/getting-started'
+  to: 'https://ui.nuxt.com/docs/getting-started',
+  target: '_blank' as const
 }, {
   label: 'Components',
-  to: 'https://ui.nuxt.com/docs/components'
+  to: 'https://ui.nuxt.com/docs/components',
+  target: '_blank' as const
 }, {
   label: 'Templates',
-  to: 'https://ui.nuxt.com/templates'
+  to: 'https://ui.nuxt.com/templates',
+  target: '_blank' as const
 }]
 </script>
 
 <template>
   <UApp>
     <div class="flex flex-col min-h-screen">
-      <UHeader
-        :toggle="false"
-        :ui="{ root: 'border-b-0' }"
-      >
+      <UHeader :ui="{ root: 'border-b-0' }">
         <template #left>
           <NuxtLink
             to="/"
@@ -59,15 +59,15 @@ const links = [{
             :key="link.label"
             :to="link.to"
             :label="link.label"
-            target="_blank"
+            :target="link.target"
             color="neutral"
             variant="ghost"
-            class="hidden sm:inline-flex font-medium text-muted hover:text-highlighted"
+            class="hidden lg:inline-flex font-medium text-muted hover:text-highlighted"
           />
 
           <USeparator
             orientation="vertical"
-            class="hidden sm:block h-5 mx-2"
+            class="hidden lg:block h-5 mx-2"
           />
 
           <UButton
@@ -80,6 +80,14 @@ const links = [{
           />
 
           <UColorModeButton />
+        </template>
+
+        <template #body>
+          <UNavigationMenu
+            :items="links"
+            orientation="vertical"
+            class="-mx-2.5"
+          />
         </template>
       </UHeader>
 
