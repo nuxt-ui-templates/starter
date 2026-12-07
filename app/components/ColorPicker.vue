@@ -5,7 +5,7 @@ const colors = [
   { name: 'green', light: '#00C16A', dark: '#00DC82' },
   { name: 'blue', light: '#2B7FFF', dark: '#50A2FF' },
   { name: 'violet', light: '#8E51FF', dark: '#A684FF' },
-  { name: 'orange', light: '#FF692A', dark: '#FF8904' },
+  { name: 'orange', light: '#FF6900', dark: '#FF8904' },
   { name: 'rose', light: '#FF2056', dark: '#FF637E' }
 ]
 
