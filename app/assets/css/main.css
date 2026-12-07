@@ -3,6 +3,7 @@
 
 @theme static {
   --font-sans: 'Public Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 
   --color-green-50: #EFFDF5;
   --color-green-100: #D9FBE8;
@@ -15,4 +16,46 @@
   --color-green-800: #016538;
   --color-green-900: #0A5331;
   --color-green-950: #052E16;
+}
+
+@layer theme {
+  :root,
+  .light {
+    --ui-container: 80rem;
+
+    --ui-text-dimmed: var(--ui-color-neutral-500);
+    --ui-text-muted: var(--ui-color-neutral-600);
+    --ui-text-highlighted: var(--ui-color-neutral-950);
+    --ui-border-muted: #ECECEF;
+
+    --code-keyword: #7C3AED;
+    --code-function: #2563EB;
+    --code-attribute: #BE185D;
+    --code-string: #3F3F46;
+    --code-line: #A1A1AA;
+    --code-highlight: rgb(9 9 11 / 4%);
+
+    --file-typescript: #2563EB;
+    --file-vue: #15803D;
+  }
+
+  .dark {
+    --ui-bg: #09090B;
+    --ui-bg-muted: #111113;
+
+    --ui-text-dimmed: #8B8B94;
+    --ui-text-muted: var(--ui-color-neutral-400);
+    --ui-text-highlighted: #FAFAFA;
+    --ui-border-muted: #1F1F23;
+
+    --code-keyword: #C4B5FD;
+    --code-function: #93C5FD;
+    --code-attribute: #F9A8D4;
+    --code-string: #D4D4D8;
+    --code-line: #52525B;
+    --code-highlight: rgb(255 255 255 / 4%);
+
+    --file-typescript: #60A5FA;
+    --file-vue: #4ADE80;
+  }
 }
