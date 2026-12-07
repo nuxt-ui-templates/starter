@@ -56,8 +56,9 @@ const snippets = computed(() => ({
         root: 'gap-0 border border-default rounded-xl bg-default overflow-hidden shadow-2xl shadow-black/5 dark:shadow-black/40',
         list: 'px-1.5 lg:px-3 py-0 h-11 bg-muted border-muted',
         indicator: 'h-0.5 -bottom-px rounded-none',
-        // The bottom border is drawn by the trigger until Reka UI mounts the indicator,
-        // so match the indicator's size and offset here or it jumps on hydration.
+        /* The bottom border is drawn by the trigger until Reka UI mounts the
+           indicator, so match the indicator's size and offset here or it
+           jumps on hydration. */
         trigger: 'h-11 grow-0 px-2.5 lg:px-3 gap-1.5 lg:gap-2 rounded-none font-mono text-xs lg:text-[13px] data-[state=active]:text-highlighted in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:h-0.5 in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:bottom-0',
         content: 'w-full rounded-none focus-visible:-outline-offset-3'
       }"
