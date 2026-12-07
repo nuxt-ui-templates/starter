@@ -112,7 +112,7 @@ const snippets = computed(() => ({
             list: 'px-1.5 lg:px-3 py-0 h-11 bg-muted border-muted',
             indicator: 'h-0.5 -bottom-px rounded-none',
             trigger: 'h-11 grow-0 px-2.5 lg:px-3 gap-1.5 lg:gap-2 rounded-none font-mono text-xs lg:text-[13px] data-[state=active]:text-highlighted',
-            content: 'w-full outline-none'
+            content: 'w-full rounded-none focus-visible:-outline-offset-3'
           }"
         >
           <template #leading="{ item }">
@@ -144,7 +144,7 @@ const snippets = computed(() => ({
               >
                 <span
                   class="inline-block w-[22px] lg:w-7"
-                  :class="line.highlight ? 'text-muted' : 'text-[var(--code-line)]'"
+                  :class="line.highlight ? 'text-muted' : 'text-dimmed'"
                 >{{ index + 1 }}</span><span
                   v-for="(token, tokenIndex) in line.tokens"
                   :key="tokenIndex"

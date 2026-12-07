@@ -32,7 +32,6 @@
     --code-function: #2563EB;
     --code-attribute: #BE185D;
     --code-string: #3F3F46;
-    --code-line: #A1A1AA;
     --code-highlight: rgb(9 9 11 / 4%);
 
     --file-typescript: #2563EB;
@@ -52,7 +51,6 @@
     --code-function: #93C5FD;
     --code-attribute: #F9A8D4;
     --code-string: #D4D4D8;
-    --code-line: #52525B;
     --code-highlight: rgb(255 255 255 / 4%);
 
     --file-typescript: #60A5FA;

@@ -22,7 +22,7 @@ const appConfig = useAppConfig()
       type="button"
       :aria-label="`Use ${color.name} as primary color`"
       :aria-pressed="appConfig.ui.colors.primary === color.name"
-      class="flex items-center justify-center size-9 lg:size-7 cursor-pointer"
+      class="flex items-center justify-center size-9 lg:size-7 rounded-full cursor-pointer focus-visible:outline-3 outline-primary/25"
       @click="appConfig.ui.colors.primary = color.name"
     >
       <span
