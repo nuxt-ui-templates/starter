@@ -41,7 +41,7 @@ const links = [{
 <template>
   <UApp>
     <div class="flex flex-col min-h-screen">
-      <UHeader :ui="{ root: 'border-b-0' }">
+      <UHeader :ui="{ root: 'border-transparent' }">
         <template #left>
           <NuxtLink
             to="/"
