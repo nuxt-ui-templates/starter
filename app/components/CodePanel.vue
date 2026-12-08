@@ -1,8 +1,8 @@
 <script setup lang="ts">
-const KEYWORD = 'text-[var(--code-keyword)]'
-const FUNCTION = 'text-[var(--code-function)]'
-const ATTRIBUTE = 'text-[var(--code-attribute)]'
-const STRING = 'text-[var(--code-string)]'
+const KEYWORD = 'text-(--code-keyword)'
+const FUNCTION = 'text-(--code-function)'
+const ATTRIBUTE = 'text-(--code-attribute)'
+const STRING = 'text-(--code-string)'
 
 const appConfig = useAppConfig()
 
@@ -26,7 +26,7 @@ const snippets = computed(() => ({
     { tokens: [{ text: '  ui: {' }] },
     { tokens: [{ text: '    colors: {' }] },
     { tokens: [{ text: '      primary: ' }, { text: `'${appConfig.ui.colors.primary}'`, class: 'text-primary' }, { text: ',' }], highlight: true },
-    { tokens: [{ text: '      neutral: ' }, { text: '\'zinc\'', class: STRING }] },
+    { tokens: [{ text: '      neutral: ' }, { text: `'${appConfig.ui.colors.neutral}'`, class: STRING }] },
     { tokens: [{ text: '    }' }] },
     { tokens: [{ text: '  }' }] },
     { tokens: [{ text: '})' }] }
@@ -37,9 +37,9 @@ const snippets = computed(() => ({
     { tokens: [{ text: '    ' }, { text: 'label', class: ATTRIBUTE }, { text: '=' }, { text: '"Get started"', class: STRING }] },
     { tokens: [{ text: '    ' }, { text: 'color', class: ATTRIBUTE }, { text: '=' }, { text: '"primary"', class: 'text-primary' }], highlight: true },
     { tokens: [{ text: '    ' }, { text: 'trailing-icon', class: ATTRIBUTE }, { text: '=' }, { text: '"i-lucide-arrow-right"', class: STRING }] },
+    { tokens: [{ text: '    ' }, { text: 'size', class: ATTRIBUTE }, { text: '=' }, { text: '"xl"', class: STRING }] },
     { tokens: [{ text: '  />' }] },
-    { tokens: [{ text: '</' }, { text: 'template', class: KEYWORD }, { text: '>' }] },
-    { tokens: [{ text: ' ' }] }
+    { tokens: [{ text: '</' }, { text: 'template', class: KEYWORD }, { text: '>' }] }
   ]
 }))
 </script>
@@ -87,7 +87,7 @@ const snippets = computed(() => ({
             v-for="(line, index) in snippets[file.slot]"
             :key="index"
             class="px-3.5 lg:px-5 whitespace-pre"
-            :class="line.highlight && 'bg-[var(--code-highlight)]'"
+            :class="line.highlight && 'bg-(--code-highlight)'"
           >
             <span
               class="inline-block w-[22px] lg:w-7"
