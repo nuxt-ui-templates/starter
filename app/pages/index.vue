@@ -1,76 +1,62 @@
+<script setup lang="ts">
+const scripts = [{
+  command: 'pnpm dev',
+  description: 'Start the dev server'
+}, {
+  command: 'pnpm build',
+  description: 'Build for production'
+}, {
+  command: 'pnpm typecheck',
+  description: 'Check types with vue-tsc'
+}]
+</script>
+
 <template>
-  <div>
-    <UPageHero
-      title="Nuxt Starter Template"
-      description="A production-ready starter template powered by Nuxt UI. Build beautiful, accessible, and performant applications in minutes, not hours."
-      :links="[{
-        label: 'Get started',
-        to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
-        target: '_blank',
-        trailingIcon: 'i-lucide-arrow-right',
-        size: 'xl'
-      }, {
-        label: 'Use this template',
-        to: 'https://github.com/nuxt-ui-templates/starter',
-        target: '_blank',
-        icon: 'i-simple-icons-github',
-        size: 'xl',
-        color: 'neutral',
-        variant: 'subtle'
-      }]"
-    />
+  <UContainer class="py-10 lg:py-12">
+    <div class="flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-18">
+      <div class="grow min-w-0 lg:basis-auto flex flex-col">
+        <p class="inline-flex items-center gap-2 font-mono text-xs lg:text-[13px] text-muted">
+          <span
+            aria-hidden="true"
+            class="size-1.5 rounded-full bg-primary"
+          />
+          nuxt-ui-templates/starter
+        </p>
 
-    <UPageSection
-      id="features"
-      title="Everything you need to build modern Nuxt apps"
-      description="Start with a solid foundation. This template includes all the essentials for building production-ready applications with Nuxt UI's powerful component system."
-      :features="[{
-        icon: 'i-lucide-rocket',
-        title: 'Production-ready from day one',
-        description: 'Pre-configured with TypeScript, ESLint, Tailwind CSS, and all the best practices. Focus on building features, not setting up tooling.'
-      }, {
-        icon: 'i-lucide-palette',
-        title: 'Beautiful by default',
-        description: 'Leveraging Nuxt UI\'s design system with automatic dark mode, consistent spacing, and polished components that look great out of the box.'
-      }, {
-        icon: 'i-lucide-zap',
-        title: 'Lightning fast',
-        description: 'Optimized for performance with SSR/SSG support, automatic code splitting, and edge-ready deployment. Your users will love the speed.'
-      }, {
-        icon: 'i-lucide-blocks',
-        title: '100+ components included',
-        description: 'Access Nuxt UI\'s comprehensive component library. From forms to navigation, everything is accessible, responsive, and customizable.'
-      }, {
-        icon: 'i-lucide-code-2',
-        title: 'Developer experience first',
-        description: 'Auto-imports, hot module replacement, and TypeScript support. Write less boilerplate and ship more features.'
-      }, {
-        icon: 'i-lucide-shield-check',
-        title: 'Built for scale',
-        description: 'Enterprise-ready architecture with proper error handling, SEO optimization, and security best practices built-in.'
-      }]"
-    />
+        <h1 class="mt-3.5 lg:mt-5 text-[34px]/[1.08] lg:text-[56px]/[1.05] font-bold tracking-[-0.035em] text-balance text-highlighted">
+          A clean slate for your next Nuxt app.
+        </h1>
 
-    <UPageSection>
-      <UPageCTA
-        title="Ready to build your next Nuxt app?"
-        description="Join thousands of developers building with Nuxt and Nuxt UI. Get this template and start shipping today."
-        variant="subtle"
-        :links="[{
-          label: 'Start building',
-          to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
-          target: '_blank',
-          trailingIcon: 'i-lucide-arrow-right',
-          color: 'neutral'
-        }, {
-          label: 'View on GitHub',
-          to: 'https://github.com/nuxt-ui-templates/starter',
-          target: '_blank',
-          icon: 'i-simple-icons-github',
-          color: 'neutral',
-          variant: 'outline'
-        }]"
-      />
-    </UPageSection>
-  </div>
+        <p class="mt-3 lg:mt-5 lg:max-w-[520px] text-[15px]/[1.55] lg:text-[17px]/[1.6] text-muted">
+          Everything you need to start, nothing you'll delete. Nuxt UI, Tailwind CSS, TypeScript and ESLint, configured and ready to go.
+        </p>
+
+        <UButton
+          to="https://ui.nuxt.com/docs/getting-started/installation/nuxt"
+          target="_blank"
+          label="Get started"
+          trailing-icon="i-lucide-arrow-right"
+          size="xl"
+          class="self-start mt-5 lg:mt-8 h-11 px-4.5 rounded-lg font-semibold"
+        />
+
+        <dl class="hidden lg:flex flex-col mt-12 max-w-[520px] border-t border-muted">
+          <div
+            v-for="script in scripts"
+            :key="script.command"
+            class="flex items-center justify-between gap-4 py-3 border-b border-muted"
+          >
+            <dt class="font-mono text-[13px] text-highlighted">
+              {{ script.command }}
+            </dt>
+            <dd class="text-sm text-muted">
+              {{ script.description }}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <CodePanel class="min-w-0 lg:shrink-0 lg:basis-[520px]" />
+    </div>
+  </UContainer>
 </template>
