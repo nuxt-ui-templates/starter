@@ -12,43 +12,44 @@ const scripts = [{
 </script>
 
 <template>
-  <UContainer class="py-10 lg:py-12">
-    <div class="flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-18">
-      <div class="grow min-w-0 lg:basis-auto flex flex-col">
-        <h1 class="text-[34px]/[1.08] lg:text-[56px]/[1.05] font-bold tracking-[-0.035em] text-balance text-highlighted">
-          A clean slate for your next Nuxt app.
-        </h1>
+  <UPageHero
+    title="A clean slate for your next Nuxt app."
+    description="Everything you need to start, nothing you'll delete. Nuxt UI, Tailwind CSS, TypeScript and ESLint, configured and ready to go."
+    orientation="horizontal"
+    :ui="{
+      root: 'w-full',
+      container: 'py-10 lg:py-12 gap-10 sm:gap-y-10 lg:gap-x-18 lg:grid-cols-[minmax(0,1fr)_520px]',
+      title: 'text-[34px]/[1.08] sm:text-[56px]/[1.05] tracking-[-0.035em] text-balance',
+      description: 'mt-3 sm:mt-5 max-w-[520px] text-[15px]/[1.55] sm:text-[17px]/[1.6]',
+      footer: 'mt-5 sm:mt-8'
+    }"
+  >
+    <template #footer>
+      <UButton
+        to="https://ui.nuxt.com/docs/getting-started/installation/nuxt"
+        target="_blank"
+        label="Get started"
+        trailing-icon="i-lucide-arrow-right"
+        size="xl"
+        class="h-11 px-4.5 rounded-lg font-semibold"
+      />
 
-        <p class="mt-3 lg:mt-5 lg:max-w-[520px] text-[15px]/[1.55] lg:text-[17px]/[1.6] text-muted">
-          Everything you need to start, nothing you'll delete. Nuxt UI, Tailwind CSS, TypeScript and ESLint, configured and ready to go.
-        </p>
+      <dl class="hidden lg:flex flex-col mt-12 max-w-[520px] border-t border-muted">
+        <div
+          v-for="script in scripts"
+          :key="script.command"
+          class="flex items-center justify-between gap-4 py-3 border-b border-muted"
+        >
+          <dt class="font-mono text-[13px] text-highlighted">
+            {{ script.command }}
+          </dt>
+          <dd class="text-sm text-muted">
+            {{ script.description }}
+          </dd>
+        </div>
+      </dl>
+    </template>
 
-        <UButton
-          to="https://ui.nuxt.com/docs/getting-started/installation/nuxt"
-          target="_blank"
-          label="Get started"
-          trailing-icon="i-lucide-arrow-right"
-          size="xl"
-          class="self-start mt-5 lg:mt-8 h-11 px-4.5 rounded-lg font-semibold"
-        />
-
-        <dl class="hidden lg:flex flex-col mt-12 max-w-[520px] border-t border-muted">
-          <div
-            v-for="script in scripts"
-            :key="script.command"
-            class="flex items-center justify-between gap-4 py-3 border-b border-muted"
-          >
-            <dt class="font-mono text-[13px] text-highlighted">
-              {{ script.command }}
-            </dt>
-            <dd class="text-sm text-muted">
-              {{ script.description }}
-            </dd>
-          </div>
-        </dl>
-      </div>
-
-      <CodePanel class="min-w-0 lg:shrink-0 lg:basis-[520px]" />
-    </div>
-  </UContainer>
+    <CodePanel class="min-w-0" />
+  </UPageHero>
 </template>
