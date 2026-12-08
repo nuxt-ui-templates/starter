@@ -15,7 +15,7 @@ const scripts = [{
   <UContainer class="py-10 lg:py-12">
     <div class="flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-18">
       <div class="grow min-w-0 lg:basis-auto flex flex-col">
-        <h1 class="mt-3.5 lg:mt-5 text-[34px]/[1.08] lg:text-[56px]/[1.05] font-bold tracking-[-0.035em] text-balance text-highlighted">
+        <h1 class="text-[34px]/[1.08] lg:text-[56px]/[1.05] font-bold tracking-[-0.035em] text-balance text-highlighted">
           A clean slate for your next Nuxt app.
         </h1>
 
